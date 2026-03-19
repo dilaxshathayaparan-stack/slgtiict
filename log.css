@@ -1,0 +1,194 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    min-height: 100vh;
+    background: url("lib_2.jpg") no-repeat center center / cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ── DARK OVERLAY ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 33, 76, 0.65);
+    z-index: 0;
+}
+
+/* ── CONTAINER ── */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 820px;
+    max-width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* ── LEFT — STUDENT ── */
+.left {
+    flex: 1;
+    padding: 48px 44px;
+    background: rgba(255,255,255,0.96);
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── RIGHT — ADMIN ── */
+.right {
+    flex: 1;
+    padding: 48px 44px;
+    background: rgba(27, 58, 107, 0.92);
+    backdrop-filter: blur(10px);
+}
+
+/* ── HEADINGS ── */
+.left h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1b3a6b;
+    margin-bottom: 6px;
+}
+
+.right h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+}
+
+/* subtitle line under heading */
+.left h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #1b3a6b;
+    border-radius: 2px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+}
+
+.right h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: #c8a84b;
+    border-radius: 2px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+}
+
+/* ── INPUTS ── */
+.left input,
+.right input {
+    width: 100%;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: 'Inter', Arial, sans-serif;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    display: block;
+}
+
+.left input {
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.left input:focus {
+    border-color: #1b3a6b;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(27,58,107,0.12);
+}
+
+.right input {
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.right input::placeholder { color: rgba(255,255,255,0.35); }
+
+.right input:focus {
+    border-color: #c8a84b;
+    background: rgba(255,255,255,0.14);
+    box-shadow: 0 0 0 3px rgba(200,168,75,0.2);
+}
+
+/* ── BUTTONS ── */
+.left button,
+.right button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Inter', Arial, sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: .4px;
+    margin-top: 4px;
+}
+
+.left button {
+    background: #1b3a6b;
+    color: white;
+}
+
+.left button:hover {
+    background: #16305a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(27,58,107,0.4);
+}
+
+.right button {
+    background: #c8a84b;
+    color: #1b1b1b;
+}
+
+.right button:hover {
+    background: #d4b05a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(200,168,75,0.4);
+}
+
+/* ── ERROR MSG ── */
+p[style*="color:red"] {
+    background: rgba(239,68,68,0.1);
+    color: #dc2626 !important;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* ── FORGOT LINK ── */
+a[href="forgot_password.php"] {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color .2s;
+    margin-top: 4px;
+}
+
+a[href="forgot_password.php"]:hover {
+    color: #1b3a6b;
+}
